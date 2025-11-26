@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: freelancer-portal
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/freelance_portal
+      auto-index-creation: true
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${GMAIL_USERNAME:your_email@gmail.com}
+    password: ${GMAIL_APP_PASSWORD:your_app_password}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+server:
+  port: 9090
+
+logging:
+  level:
+    root: INFO
+    org.springframework.security: INFO
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:dGhpc19pc19hX3NhbXBsZV9qd3Rfc2VjcmV0X2NoYW5nZV9tZQ==}
+    expiration-ms: 86400000
+
+app:
+  upload-dir: uploads

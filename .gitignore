@@ -1,0 +1,11 @@
+target/
+.idea/
+*.iml
+*.log
+*.tmp
+*.bak
+*.swp
+.DS_Store
+/.env
+/uploads/*
+!uploads/.gitkeep

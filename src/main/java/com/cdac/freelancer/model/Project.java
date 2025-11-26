@@ -1,0 +1,133 @@
+package com.cdac.freelancer.model;
+
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.CompoundIndex;
+import org.springframework.data.mongodb.core.index.CompoundIndexes;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+
+@Document(collection = "projects")
+@CompoundIndexes({
+        @CompoundIndex(name = "idx_project_client", def = "{'clientId': 1}"),
+        @CompoundIndex(name = "idx_project_assigned_freelancer", def = "{'assignedFreelancerId': 1}"),
+        @CompoundIndex(name = "idx_project_budget", def = "{'budgetMin': 1, 'budgetMax': 1}")
+})
+public class Project {
+
+    public enum Status {
+        OPEN,
+        IN_PROGRESS,
+        COMPLETED,
+        CANCELLED
+    }
+
+    @Id
+    private String id;
+
+    private String title;
+
+    private String description;
+
+    private String clientId;
+
+    private String assignedFreelancerId;
+
+    private Status status = Status.OPEN;
+
+    private BigDecimal budgetMin;
+    private BigDecimal budgetMax;
+
+    private Instant deadline;
+
+    private Instant createdAt = Instant.now();
+    private Instant updatedAt = Instant.now();
+
+    public Project() {
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public String getClientId() {
+        return clientId;
+    }
+
+    public void setClientId(String clientId) {
+        this.clientId = clientId;
+        this.updatedAt = Instant.now();
+    }
+
+    public String getAssignedFreelancerId() {
+        return assignedFreelancerId;
+    }
+
+    public void setAssignedFreelancerId(String assignedFreelancerId) {
+        this.assignedFreelancerId = assignedFreelancerId;
+        this.updatedAt = Instant.now();
+    }
+
+    public Status getStatus() {
+        return status;
+    }
+
+    public void setStatus(Status status) {
+        this.status = status;
+        this.updatedAt = Instant.now();
+    }
+
+    public BigDecimal getBudgetMin() {
+        return budgetMin;
+    }
+
+    public void setBudgetMin(BigDecimal budgetMin) {
+        this.budgetMin = budgetMin;
+        this.updatedAt = Instant.now();
+    }
+
+    public BigDecimal getBudgetMax() {
+        return budgetMax;
+    }
+
+    public void setBudgetMax(BigDecimal budgetMax) {
+        this.budgetMax = budgetMax;
+        this.updatedAt = Instant.now();
+    }
+
+    public Instant getDeadline() {
+        return deadline;
+    }
+
+    public void setDeadline(Instant deadline) {
+        this.deadline = deadline;
+        this.updatedAt = Instant.now();
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
+
+    public Instant getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+        this.updatedAt = Instant.now();
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+        this.updatedAt = Instant.now();
+    }
+}
