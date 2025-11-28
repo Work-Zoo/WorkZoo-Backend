@@ -32,6 +32,7 @@ public class ProjectService {
         project.setBudgetMin(req.getBudgetMin());
         project.setBudgetMax(req.getBudgetMax());
         project.setDeadline(req.getDeadline());
+        project.setSkills(req.getSkills());
         project.setClientId(client.getId());
         return projectRepository.save(project);
     }
@@ -107,6 +108,10 @@ public class ProjectService {
 
     public List<Project> getProjectsForClient(User client) {
         return projectRepository.findByClientId(client.getId());
+    }
+
+    public List<Project> findBySkillsContaining(User client) {
+        return projectRepository.findBySkillsContaining(client.getId());
     }
 
     public List<Project> getProjectsForFreelancer(User freelancer) {

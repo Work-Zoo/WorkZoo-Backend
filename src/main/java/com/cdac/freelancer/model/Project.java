@@ -7,6 +7,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.List;
 
 @Document(collection = "projects")
 @CompoundIndexes({
@@ -31,6 +32,8 @@ public class Project {
     private String description;
 
     private String clientId;
+
+    private List<String> skills;
 
     private String assignedFreelancerId;
 
@@ -121,6 +124,10 @@ public class Project {
         this.title = title;
         this.updatedAt = Instant.now();
     }
+
+    public List<String> getSkills() {return skills;}
+
+    public void setSkills(List<String> skills) {this.skills = skills;}
 
     public String getDescription() {
         return description;

@@ -5,6 +5,7 @@ import jakarta.validation.constraints.NotNull;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.List;
 
 public class CreateProjectRequest {
 
@@ -16,6 +17,9 @@ public class CreateProjectRequest {
 
     private BigDecimal budgetMin;
     private BigDecimal budgetMax;
+
+    @NotNull
+    private List<String> skills;
 
     @NotNull
     private Instant deadline;
@@ -62,4 +66,9 @@ public class CreateProjectRequest {
     public void setDeadline(Instant deadline) {
         this.deadline = deadline;
     }
+
+    public List<String> getSkills() {return skills;}
+
+    public void setSkills(List<String> skills) {this.skills = skills;}
+
 }
