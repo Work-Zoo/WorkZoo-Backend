@@ -32,6 +32,8 @@ public class User implements UserDetails {
 
     private Role role;
 
+    private String avatar;
+
     private Boolean enabled = true;
 
     private Instant createdAt = Instant.now();
@@ -91,6 +93,14 @@ public class User implements UserDetails {
     public void setPassword(String password) {
         this.password = password;
         this.updatedAt = Instant.now();
+    }
+
+    public String getAvatar() {
+        return avatar;
+    }
+
+    public void setAvatar(String avatar) {
+        this.avatar = avatar;
     }
 
     @Override

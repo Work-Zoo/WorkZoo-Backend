@@ -1,5 +1,5 @@
 package com.cdac.freelancer.model;
-
+import lombok.Data;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.CompoundIndex;
 import org.springframework.data.mongodb.core.index.CompoundIndexes;
@@ -20,11 +20,13 @@ public class Message {
     private String senderId;
     private String recipientId;
     private String projectId;
-
+    private long timestamp;
     private String content;
 
     private Instant sentAt = Instant.now();
     private Boolean read = false;
+    private Instant createdAt = Instant.now();
+
 
     public Message() {
     }
@@ -75,5 +77,21 @@ public class Message {
 
     public void setRead(Boolean read) {
         this.read = read;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(Instant createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public long getTimestamp() {
+        return timestamp;
+    }
+
+    public void setTimestamp(long timestamp) {
+        this.timestamp = timestamp;
     }
 }

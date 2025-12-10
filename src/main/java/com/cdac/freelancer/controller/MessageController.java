@@ -11,6 +11,8 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.data.mongodb.repository.MongoRepository;
+
 
 import java.util.List;
 
@@ -72,4 +74,15 @@ public class MessageController {
     public List<Message> unread(@AuthenticationPrincipal User user) {
         return messageRepository.findByRecipientIdAndReadIsFalse(user.getId());
     }
+
+    @GetMapping("/conversation")
+    public List<Message> getConversation(
+            @AuthenticationPrincipal User user,
+            @RequestParam String projectId,
+            @RequestParam String otherUser
+    ) {
+        return messageRepository.getConversation(projectId, user.getId(), otherUser);
+    }
+
+
 }
