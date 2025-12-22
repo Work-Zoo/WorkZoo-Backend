@@ -42,9 +42,17 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .exceptionHandling(ex -> ex.authenticationEntryPoint(jwtAuthenticationEntryPoint))
                 .authorizeHttpRequests(auth -> auth
+                        // ✅ PUBLIC ENDPOINTS
                         .requestMatchers(
-                                "/api/auth/**"
+                                "/api/auth/**",
+                                "/ws/**",                 // ✅ WebSocket handshake
+                                "/api/messages/unread",  // ✅ unread messages
+                                "/api/messages/conversation",
+                                "/api/webhooks/**",
+                                "/error"
                         ).permitAll()
+
+                        // ✅ EVERYTHING ELSE SECURED
                         .anyRequest().authenticated()
                 )
                 .authenticationProvider(authenticationProvider())
@@ -52,6 +60,7 @@ public class SecurityConfig {
 
         return http.build();
     }
+
 
     @Bean
     public AuthenticationProvider authenticationProvider() {

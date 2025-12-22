@@ -9,5 +9,9 @@ public interface UserRepository extends MongoRepository<User, String> {
 
     Optional<User> findByEmail(String email);
 
+    long countByRole(String role);
+
+    long countByActive(boolean active);
+
     boolean existsByEmail(String email);
 }

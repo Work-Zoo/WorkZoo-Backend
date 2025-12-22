@@ -47,4 +47,29 @@ public class UserController {
         return user;
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
+    @PatchMapping("/{id}/suspend")
+    public User suspend(@PathVariable String id, @AuthenticationPrincipal User admin) {
+        User u = userRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+
+        // Prevent admin from suspending themselves or other admins
+        if (u.getRole().equals("ADMIN")) {
+            throw new RuntimeException("Admin accounts cannot be suspended.");
+        }
+
+        u.setActive(false);
+        return userRepository.save(u);
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @PatchMapping("/{id}/activate")
+    public User activate(@PathVariable String id) {
+        User u = userRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+
+        u.setActive(true);
+        return userRepository.save(u);
+    }
+
 }

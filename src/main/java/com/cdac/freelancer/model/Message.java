@@ -4,7 +4,7 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.CompoundIndex;
 import org.springframework.data.mongodb.core.index.CompoundIndexes;
 import org.springframework.data.mongodb.core.mapping.Document;
-
+import java.time.LocalDateTime;
 import java.time.Instant;
 
 @Document(collection = "messages")
@@ -20,7 +20,7 @@ public class Message {
     private String senderId;
     private String recipientId;
     private String projectId;
-    private long timestamp;
+    private LocalDateTime timestamp;
     private String content;
 
     private Instant sentAt = Instant.now();
@@ -87,11 +87,21 @@ public class Message {
         this.createdAt = createdAt;
     }
 
-    public long getTimestamp() {
+    public LocalDateTime getTimestamp() {
         return timestamp;
     }
 
-    public void setTimestamp(long timestamp) {
+    public void setTimestamp(LocalDateTime timestamp) {
         this.timestamp = timestamp;
     }
+
+    public boolean isRead() {
+        return read;
+    }
+
+    public void setRead(boolean read) {
+        this.read = read;
+    }
+
+
 }

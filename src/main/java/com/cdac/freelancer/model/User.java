@@ -6,7 +6,8 @@ import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
-
+import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.Field;
 import java.time.Instant;
 import java.util.Collection;
 import java.util.Collections;
@@ -35,6 +36,8 @@ public class User implements UserDetails {
     private String avatar;
 
     private Boolean enabled = true;
+
+    private boolean active = true;
 
     private Instant createdAt = Instant.now();
     private Instant updatedAt = Instant.now();
@@ -102,6 +105,15 @@ public class User implements UserDetails {
     public void setAvatar(String avatar) {
         this.avatar = avatar;
     }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
+    }
+
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {

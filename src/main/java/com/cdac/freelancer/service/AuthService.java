@@ -74,7 +74,10 @@ public class AuthService {
         User user = userRepository
                 .findByEmail(req.getEmail())
                 .orElseThrow(() -> new ResourceNotFoundException("User not found"));
-
+        // NEW: Prevent suspended accounts from logging in
+        if (!user.isActive()) {
+            throw new RuntimeException("Your account is suspended. Please contact support.");
+        }
         String token = jwtService.generateToken(user);
         return new AuthResponse(token, user.getId(), user.getFullName(), user.getEmail(), user.getRole().name());
     }

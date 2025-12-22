@@ -38,7 +38,7 @@ public class ProjectController {
         return projectService.updateProject(id, req, client);
     }
 
-    @PreAuthorize("hasRole('CLIENT')")
+    @PreAuthorize("hasAnyRole('CLIENT', 'ADMIN')")
     @DeleteMapping("/{id}")
     public void delete(@PathVariable String id,
                        @AuthenticationPrincipal User client) {
@@ -66,4 +66,18 @@ public class ProjectController {
     public List<Project> assigned(@AuthenticationPrincipal User freelancer) {
         return projectService.getProjectsForFreelancer(freelancer);
     }
+
+    @PreAuthorize("hasRole('CLIENT')")
+    @PatchMapping("/{id}/complete")
+    public Project completeProject(@PathVariable String id,
+                                   @AuthenticationPrincipal User client) {
+        Project project = projectService.getById(id);
+        if (!project.getClientId().equals(client.getId())) {
+            throw new RuntimeException("Unauthorized");
+        }
+        project.setCompleted(true);
+        project.setStatus(Project.Status.COMPLETED);
+        return projectService.save(project);
+    }
+
 }

@@ -105,6 +105,10 @@ public class ProjectService {
                 })
                 .collect(Collectors.toList());
     }
+    public Project save(Project project) {
+        return projectRepository.save(project);
+    }
+
 
     public List<Project> getProjectsForClient(User client) {
         return projectRepository.findByClientId(client.getId());

@@ -1,5 +1,6 @@
 package com.cdac.freelancer.model;
 
+import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.CompoundIndex;
 import org.springframework.data.mongodb.core.index.CompoundIndexes;
@@ -7,6 +8,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.List;
 
 @Document(collection = "projects")
@@ -16,6 +18,38 @@ import java.util.List;
         @CompoundIndex(name = "idx_project_budget", def = "{'budgetMin': 1, 'budgetMax': 1}")
 })
 public class Project {
+
+    public String getSubmissionFileUrl() {
+        return submissionFileUrl;
+    }
+
+    public void setSubmissionFileUrl(String submissionFileUrl) {
+        this.submissionFileUrl = submissionFileUrl;
+    }
+
+    public boolean isSubmitted() {
+        return submitted;
+    }
+
+    public void setSubmitted(boolean submitted) {
+        this.submitted = submitted;
+    }
+
+    public boolean isCompleted() {
+        return completed;
+    }
+
+    public void setCompleted(boolean completed) {
+        this.completed = completed;
+    }
+
+    public String getAcceptedBidId() {
+        return acceptedBidId;
+    }
+
+    public void setAcceptedBidId(String acceptedBidId) {
+        this.acceptedBidId = acceptedBidId;
+    }
 
     public enum Status {
         OPEN,
@@ -43,6 +77,17 @@ public class Project {
     private BigDecimal budgetMax;
 
     private Instant deadline;
+
+    private boolean approved = false;
+
+    private String submissionFileUrl;
+    private boolean submitted;
+    private boolean completed;
+
+    @CreatedDate
+    private LocalDate created;
+
+    private String acceptedBidId;
 
     private Instant createdAt = Instant.now();
     private Instant updatedAt = Instant.now();
@@ -123,6 +168,14 @@ public class Project {
     public void setTitle(String title) {
         this.title = title;
         this.updatedAt = Instant.now();
+    }
+
+    public boolean isApproved() {
+        return approved;
+    }
+
+    public void setApproved(boolean approved) {
+        this.approved = approved;
     }
 
     public List<String> getSkills() {return skills;}

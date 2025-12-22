@@ -17,10 +17,18 @@ public interface MessageRepository extends MongoRepository<Message, String> {
     // Count unread
     long countByRecipientIdAndReadIsFalse(String recipientId);
 
-    @Query("SELECT m FROM Message m WHERE m.projectId = :projectId AND " +
-            "((m.senderId = :user1 AND m.recipientId = :user2) OR (m.senderId = :user2 AND m.recipientId = :user1)) " +
-            "ORDER BY m.timestamp ASC")
+    @Query("SELECT m FROM Message m WHERE m.senderId = :user OR m.recipientId = :user ORDER BY m.timestamp DESC")
+    List<Message> findAllByUser(String user);
+
+    @Query("SELECT m FROM Message m " +
+            "WHERE m.projectId = :projectId " +
+            "AND ((m.senderId = :userId AND m.recipientId = :peerId) " +
+            "  OR (m.senderId = :peerId AND m.recipientId = :userId)) " +
+            "ORDER BY m.createdAt ASC")
+    List<Message> findByProjectIdAndParticipants(String projectId, String userId, String peerId);
+
+    // ✅ MongoDB Conversation Query
+    @Query(value = "{ projectId: ?0, $or: [ { senderId: ?1, recipientId: ?2 }, { senderId: ?2, recipientId: ?1 } ] }",
+            sort = "{ timestamp: 1 }")
     List<Message> getConversation(String projectId, String user1, String user2);
-
-
 }

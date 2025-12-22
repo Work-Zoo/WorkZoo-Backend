@@ -15,6 +15,14 @@ import java.time.Instant;
 })
 public class Bid {
 
+    public String getAcceptedBidId() {
+        return acceptedBidId;
+    }
+
+    public void setAcceptedBidId(String acceptedBidId) {
+        this.acceptedBidId = acceptedBidId;
+    }
+
     public enum Status {
         PENDING,
         ACCEPTED,
@@ -27,6 +35,8 @@ public class Bid {
     private String projectId;
 
     private String freelancerId;
+
+    private String acceptedBidId;
 
     private BigDecimal amount;
 
