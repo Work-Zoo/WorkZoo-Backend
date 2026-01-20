@@ -34,4 +34,17 @@ public class PaymentController {
                                               @Valid @RequestBody VerifyPaymentRequest req) {
         return paymentService.verifyPayment(req, client);
     }
+
+    @PreAuthorize("hasRole('CLIENT')")
+    @PostMapping("/release")
+    public PaymentVerificationResponse release(@AuthenticationPrincipal User client,
+                                               @RequestParam String projectId) {
+        return paymentService.releaseEscrow(projectId, client);
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @PostMapping("/admin/refund")
+    public PaymentVerificationResponse refundAdmin(@RequestParam String projectId) {
+        return paymentService.refundEscrowAdmin(projectId);
+    }
 }

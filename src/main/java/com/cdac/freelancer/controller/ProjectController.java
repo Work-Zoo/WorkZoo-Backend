@@ -80,4 +80,21 @@ public class ProjectController {
         return projectService.save(project);
     }
 
+    @PreAuthorize("hasRole('CLIENT')")
+    @PatchMapping("/{id}/submission-settings")
+    public Project setSubmissionSettings(@PathVariable String id,
+                                         @AuthenticationPrincipal User client,
+                                         @RequestBody com.cdac.freelancer.dto.project.SubmissionSettingsRequest req) {
+        return projectService.setSubmissionSettings(id, client, req);
+    }
+
+    @PreAuthorize("hasRole('FREELANCER')")
+    @PatchMapping("/{id}/submit")
+    public Project submitWork(@PathVariable String id,
+                              @AuthenticationPrincipal User freelancer,
+                              @RequestBody com.cdac.freelancer.dto.project.SubmitWorkRequest req) {
+        return projectService.submitWork(id, freelancer, req);
+    }
+
+
 }

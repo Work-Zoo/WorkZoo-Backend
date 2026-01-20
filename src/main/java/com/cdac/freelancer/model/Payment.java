@@ -19,6 +19,8 @@ public class Payment {
     public enum Status {
         CREATED,
         SUCCESS,
+        RELEASED,
+        REFUNDED,
         FAILED
     }
 

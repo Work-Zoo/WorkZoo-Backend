@@ -10,9 +10,9 @@ import com.cdac.freelancer.repository.ProjectRepository;
 import com.cdac.freelancer.repository.UserRepository;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -24,13 +24,16 @@ public class MessageController {
     private final MessageRepository messageRepository;
     private final UserRepository userRepository;
     private final ProjectRepository projectRepository;
+    private final SimpMessagingTemplate messagingTemplate;
 
     public MessageController(MessageRepository messageRepository,
                              UserRepository userRepository,
-                             ProjectRepository projectRepository) {
+                             ProjectRepository projectRepository,
+                             SimpMessagingTemplate messagingTemplate) {
         this.messageRepository = messageRepository;
         this.userRepository = userRepository;
         this.projectRepository = projectRepository;
+        this.messagingTemplate = messagingTemplate;
     }
 
     public static class SendMessageRequest {
@@ -75,12 +78,26 @@ public class MessageController {
         msg.setRecipientId(recipient.getId());
         msg.setProjectId(project.getId());
         msg.setContent(req.getContent());
-        msg.setTimestamp(LocalDateTime.now());
+        msg.setTimestamp(java.time.Instant.now());
         msg.setRead(false);
 
         Message saved = messageRepository.save(msg);
 
-        return mapToDto(saved, sender, recipient);
+        MessageResponse dto = mapToDto(saved, sender, recipient);
+
+        // Realtime broadcast (project feed)
+        messagingTemplate.convertAndSend("/topic/project." + project.getId() + ".messages", dto);
+
+        // Realtime broadcast (direct user queues)
+        // WebSocket Principal name = email (see StompAuthChannelInterceptor)
+        if (recipient.getEmail() != null) {
+            messagingTemplate.convertAndSendToUser(recipient.getEmail(), "/queue/messages", dto);
+        }
+        if (sender.getEmail() != null) {
+            messagingTemplate.convertAndSendToUser(sender.getEmail(), "/queue/messages", dto);
+        }
+
+        return dto;
     }
 
     //  UNREAD MESSAGES WITH NAMES

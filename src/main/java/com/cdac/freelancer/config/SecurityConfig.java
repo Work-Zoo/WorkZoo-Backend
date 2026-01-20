@@ -46,8 +46,6 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/api/auth/**",
                                 "/ws/**",                 // ✅ WebSocket handshake
-                                "/api/messages/unread",  // ✅ unread messages
-                                "/api/messages/conversation",
                                 "/api/webhooks/**",
                                 "/error"
                         ).permitAll()

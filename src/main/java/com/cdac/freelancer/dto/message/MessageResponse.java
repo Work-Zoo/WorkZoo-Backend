@@ -1,6 +1,6 @@
 package com.cdac.freelancer.dto.message;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 public class MessageResponse {
 
@@ -14,7 +14,10 @@ public class MessageResponse {
 
     private String projectId;
     private String content;
-    private LocalDateTime timestamp;
+
+    // ✅ Use Instant (Mongo + JSON friendly)
+    private Instant timestamp;
+
     private boolean read;
 
     public String getId() { return id; }
@@ -38,8 +41,8 @@ public class MessageResponse {
     public String getContent() { return content; }
     public void setContent(String content) { this.content = content; }
 
-    public LocalDateTime getTimestamp() { return timestamp; }
-    public void setTimestamp(LocalDateTime timestamp) { this.timestamp = timestamp; }
+    public Instant getTimestamp() { return timestamp; }
+    public void setTimestamp(Instant timestamp) { this.timestamp = timestamp; }
 
     public boolean isRead() { return read; }
     public void setRead(boolean read) { this.read = read; }

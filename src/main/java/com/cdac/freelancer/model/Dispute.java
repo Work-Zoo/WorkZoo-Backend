@@ -28,6 +28,12 @@ public class Dispute {
 
     private String reason;
 
+    private String description;
+
+    // Admin resolution notes / outcome
+    private String adminNote;
+    private String resolutionAction; // RESOLVE / REJECT / REFUND
+
     private Instant createdAt = Instant.now();
     private Instant updatedAt = Instant.now();
 
@@ -71,6 +77,33 @@ public class Dispute {
 
     public void setReason(String reason) {
         this.reason = reason;
+        this.updatedAt = Instant.now();
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+        this.updatedAt = Instant.now();
+    }
+
+    public String getAdminNote() {
+        return adminNote;
+    }
+
+    public void setAdminNote(String adminNote) {
+        this.adminNote = adminNote;
+        this.updatedAt = Instant.now();
+    }
+
+    public String getResolutionAction() {
+        return resolutionAction;
+    }
+
+    public void setResolutionAction(String resolutionAction) {
+        this.resolutionAction = resolutionAction;
         this.updatedAt = Instant.now();
     }
 

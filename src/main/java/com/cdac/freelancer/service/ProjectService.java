@@ -9,7 +9,9 @@ import com.cdac.freelancer.model.User;
 import com.cdac.freelancer.repository.ProjectRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
-
+import java.time.Instant;
+import com.cdac.freelancer.dto.project.SubmissionSettingsRequest;
+import com.cdac.freelancer.dto.project.SubmitWorkRequest;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -121,4 +123,40 @@ public class ProjectService {
     public List<Project> getProjectsForFreelancer(User freelancer) {
         return projectRepository.findByAssignedFreelancerId(freelancer.getId());
     }
+
+    public Project setSubmissionSettings(String projectId, User client, SubmissionSettingsRequest req) {
+        Project project = getById(projectId);
+        if (!client.getId().equals(project.getClientId())) {
+            throw new ResourceNotFoundException("Project not found for this client");
+        }
+
+        project.setSubmissionDriveLink(req.getSubmissionDriveLink());
+        project.setSubmissionEmail(req.getSubmissionEmail());
+
+        return projectRepository.save(project);
+    }
+
+    public Project submitWork(String projectId, User freelancer, SubmitWorkRequest req) {
+        Project project = getById(projectId);
+
+        if (project.getAssignedFreelancerId() == null ||
+                !freelancer.getId().equals(project.getAssignedFreelancerId())) {
+            throw new ResourceNotFoundException("Project not assigned to this freelancer");
+        }
+
+        if (req.getDeliveryLink() == null || req.getDeliveryLink().trim().isEmpty()) {
+            throw new RuntimeException("Delivery link is required");
+        }
+
+        project.setSubmissionFileUrl(req.getDeliveryLink().trim());
+        project.setDeliveryNote(req.getDeliveryNote());
+        project.setDeliveredAt(Instant.now());
+        project.setSubmitted(true);
+        project.setStatus(Project.Status.SUBMITTED);
+
+        return projectRepository.save(project);
+
+        
+    }
+
 }
