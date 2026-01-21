@@ -49,6 +49,13 @@ public class BidController {
         bidService.deleteBid(id, freelancer);
     }
 
+    @PreAuthorize("hasRole('FREELANCER')")
+    @GetMapping("/me")
+    public List<Bid> myBids(@AuthenticationPrincipal User freelancer) {
+        return bidService.getBidsForFreelancer(freelancer);
+    }
+
+
     @PreAuthorize("hasRole('CLIENT')")
     @PostMapping("/{id}/accept")
     public Project acceptBid(@PathVariable String id,

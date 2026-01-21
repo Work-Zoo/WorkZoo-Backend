@@ -17,6 +17,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.http.HttpMethod;
 
 @Configuration
 @EnableMethodSecurity
@@ -42,10 +43,14 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .exceptionHandling(ex -> ex.authenticationEntryPoint(jwtAuthenticationEntryPoint))
                 .authorizeHttpRequests(auth -> auth
+
+                        // ✅ Allow ALL preflight requests (CORS)
+                        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+
                         // ✅ PUBLIC ENDPOINTS
                         .requestMatchers(
                                 "/api/auth/**",
-                                "/ws/**",                 // ✅ WebSocket handshake
+                                "/ws/**",
                                 "/api/webhooks/**",
                                 "/error"
                         ).permitAll()
@@ -58,6 +63,7 @@ public class SecurityConfig {
 
         return http.build();
     }
+
 
 
     @Bean

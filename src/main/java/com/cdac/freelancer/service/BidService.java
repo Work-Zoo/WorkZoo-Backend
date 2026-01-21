@@ -162,6 +162,11 @@ public class BidService {
                 .orElseThrow(() -> new ResourceNotFoundException("Bid not found"));
     }
 
+
+    public List<Bid> getBidsForFreelancer(User freelancer) {
+        return bidRepository.findByFreelancerId(freelancer.getId());
+    }
+
     public List<Bid> getBidsForProject(Project project) {
         return bidRepository.findByProjectId(project.getId());
     }
